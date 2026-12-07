@@ -5,8 +5,8 @@
   "author": {
     "name": "Boluwatife Morawo"
   },
-  "homepage": "https://github.com/boluwatifemorawo-commits/nexus-azure-migrate",
-  "repository": "https://github.com/boluwatifemorawo-commits/nexus-azure-migrate",
+  "homepage": "https://github.com/hayone1/nexus-azure-migrate",
+  "repository": "https://github.com/hayone1/nexus-azure-migrate",
   "license": "Apache-2.0",
   "keywords": ["nexus", "azure-artifacts", "azure-devops", "migration", "packages"],
   "skills": "./skills/",
@@ -17,7 +17,7 @@
     "developerName": "Boluwatife Morawo",
     "category": "Coding",
     "capabilities": ["Interactive", "Read", "Write"],
-    "websiteURL": "https://github.com/boluwatifemorawo-commits/nexus-azure-migrate",
+    "websiteURL": "https://github.com/hayone1/nexus-azure-migrate",
     "defaultPrompt": [
       "Migrate my Nexus pypi packages to Azure Artifacts",
       "Download only the maven2 jars newer than 1.2.0 from Nexus"

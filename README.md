@@ -22,7 +22,9 @@ Full CLI reference: [docs/GENERATED.md](./docs/GENERATED.md)
 
 ```sh
 uv tool install git+https://github.com/<owner>/nexus-azure-migrate
-# or
+# or the image from Docker Hub (linux/amd64 and linux/arm64)
+docker pull hayone/nexus-azure-migrate
+# or build it yourself
 docker build -t nexus-azure-migrate .
 ```
 
@@ -117,15 +119,15 @@ This repository is also a plugin for AI coding agents. It adds a `nexus-azure-mi
 
 ```sh
 # Claude Code
-/plugin marketplace add boluwatifemorawo-commits/nexus-azure-migrate
+/plugin marketplace add hayone1/nexus-azure-migrate
 /plugin install nexus-azure-migrate@nexus-azure-migrate
 
 # Codex
-codex plugin marketplace add boluwatifemorawo-commits/nexus-azure-migrate
+codex plugin marketplace add hayone1/nexus-azure-migrate
 codex plugin add nexus-azure-migrate@nexus-azure-migrate
 
 # Gemini CLI
-gemini extensions install https://github.com/boluwatifemorawo-commits/nexus-azure-migrate
+gemini extensions install https://github.com/hayone1/nexus-azure-migrate
 ```
 
 Other agents (Copilot, Cursor and others) can read the skill directly from [plugins/nexus-azure-migrate/skills/nexus-azure-migrate/SKILL.md](./plugins/nexus-azure-migrate/skills/nexus-azure-migrate/SKILL.md).
@@ -169,11 +171,14 @@ The commit message controls the version:
 
 - Default: an alpha of the next patch, e.g. `v0.1.1-alpha.0` (`0.1.1a0` in Python), released on GitHub only as a pre-release.
 - `#minor` or `#major`: bump that part instead of the patch.
-- `#release`: a full release, e.g. `v0.1.1`, published to GitHub **and** PyPI.
+- `#release`: a full release, e.g. `v0.1.1`, published to GitHub, PyPI and Docker Hub.
 
 ```sh
-git commit -m "add nuget retries #release"   # 0.1.1 on GitHub and PyPI
+git commit -m "add nuget retries #release"   # 0.1.1 on GitHub, PyPI and Docker Hub
 git commit -m "new npm filter #minor"         # 0.2.0a0 on GitHub only
 ```
 
 PyPI uses [trusted publishing](https://docs.pypi.org/trusted-publishers/): the `pypi` job in `release.yml`, running in the `pypi` environment, is the trusted publisher. No PyPI token is stored in the repository.
+
+The `docker` job in `release.yml` pushes the Docker image for `linux/amd64` and `linux/arm64` to Docker Hub on every full release, tagged `<version>`, `<major>.<minor>` and `latest`, with provenance and SBOM attestations.
+It runs in the `dockerhub` environment, which holds the Docker Hub user name (variable `DOCKERHUB_USERNAME`) and an access token (secret `DOCKERHUB_TOKEN`).

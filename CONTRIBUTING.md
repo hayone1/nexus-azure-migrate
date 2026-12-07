@@ -7,7 +7,7 @@ Thanks for helping improve `nexus-azure-migrate`. This guide covers setup, testi
 You need [uv](https://docs.astral.sh/uv/) and Python 3.14+. [Task](https://taskfile.dev) and Docker are optional, for the local Nexus.
 
 ```sh
-git clone https://github.com/boluwatifemorawo-commits/nexus-azure-migrate
+git clone https://github.com/hayone1/nexus-azure-migrate
 cd nexus-azure-migrate
 uv sync
 uv run nexus-azure-migrate --help
@@ -99,7 +99,7 @@ Every push to `main` publishes a release, and the commit message picks the versi
 
 - No tag: an alpha of the next patch, on GitHub only.
 - `#minor` or `#major`: bump that part instead of the patch.
-- `#release`: a full release on GitHub and PyPI.
+- `#release`: a full release on GitHub, PyPI and Docker Hub.
 
 Only maintainers add `#release`. When you open a pull request, leave these tags out.
 

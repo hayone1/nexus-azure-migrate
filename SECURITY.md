@@ -8,7 +8,7 @@ Only the latest release of `nexus-azure-migrate` receives security fixes.
 
 Do **not** open a public issue for a vulnerability.
 
-Report it privately through [GitHub security advisories](https://github.com/boluwatifemorawo-commits/nexus-azure-migrate/security/advisories/new).
+Report it privately through [GitHub security advisories](https://github.com/hayone1/nexus-azure-migrate/security/advisories/new).
 Include the affected version, steps to reproduce and the impact.
 You should get a reply within 7 days.
 

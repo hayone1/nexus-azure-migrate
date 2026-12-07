@@ -40,8 +40,8 @@ def migrate(ctx: typer.Context,
             directory: Annotated[Path, typer.Option(
                 "--directory", "-d",
                 envvar="NEXUS_DIRECTORY",
-                help="The folder to store the artifacts in or upload the artifact from." \
-                "For an upload, to work, the artifacts must be in a subfolder named after the --format. eg ./nexus-packages/maven2/..." \
+                help="The folder to store the artifacts in or upload the artifact from. " \
+                "For an upload to work, the artifacts must be in a subfolder named after the --format, e.g. ./nexus-packages/maven2/... " \
                 "This is automatically created during download.",
                 file_okay=False,
                 dir_okay=True
